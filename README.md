@@ -64,3 +64,7 @@ builds.
 - **New projects use Bun**, whichever way you installed the skill. A project that already has an npm or pnpm lockfile
   keeps its own package manager.
 - The screenshot check needs Node.js and [Playwright](https://playwright.dev) with Chromium in the project.
+
+## License
+
+[MIT](LICENSE)
