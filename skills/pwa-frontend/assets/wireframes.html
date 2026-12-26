@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  Wireframe kit. Copy to design/wireframes.html and replace the example (a reading list) with the app's own screens.
+  One <section> per screen: laptop, phone, then numbered notes. Greys only; the look is decided in design/mock.html.
+  The rows come from ITEMS at the end, so both devices show the same data: fill it with enough real items to fill the frames.
+  Pieces: .laptop .phone | .rail .bar | .row .grid .pane .sheet | .seg .field .btn .btn.main .chip | .pic .line | <i class="n">1</i>
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes</title>
+<style>
+  :root { color-scheme: light dark; --fg: light-dark(#1b1c20, #e9e9ec); --page: light-dark(#ececee, #0c0c0e); --card: light-dark(#fff, #17181b);
+    --dim: color-mix(in oklab, var(--fg) 66%, var(--card)); --line: color-mix(in oklab, var(--fg) 14%, var(--card));
+    --fill: color-mix(in oklab, var(--fg) 7%, var(--card)); --on: color-mix(in oklab, var(--fg) 16%, var(--card)); --note: light-dark(#2a5bd0, #8db0ff); }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 13px/1.4 system-ui, sans-serif; background: var(--page); color: var(--fg); padding: 32px 24px; }
+  section { max-width: 1344px; margin: 0 auto 56px; }
+  h2 { font-size: 17px; } h2 + p { color: var(--dim); margin: 2px 0 14px; }
+  .frames { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  /* Laptop 1440 x 900 at 0.57, phone 390 x 844 at 0.61, text and rows to the same scale: what fits here fits there */
+  .laptop { width: 820px; height: 513px; display: flex; border-radius: 10px; } .phone { width: 238px; height: 515px; border-radius: 26px; display: flex; flex-direction: column; }
+  .laptop, .phone { flex: none; background: var(--card); outline: 1px solid var(--line); overflow: hidden; position: relative; font-size: 8.5px; line-height: 1.35; }
+  .phone { font-size: 9.5px; }
+  .rail { width: 128px; flex: none; padding: 10px 6px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); color: var(--dim); }
+  .rail > * { padding: 5px 8px; border-radius: 6px; } .rail b { color: var(--fg); margin-bottom: 8px; } .on { background: var(--on); color: var(--fg); font-weight: 600; } .end { margin-top: auto; }
+  .main { flex: 1; min-width: 0; min-height: 0; padding: 8px 10px; overflow: hidden; }
+  .tools { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; } .gap { flex: 1; }
+  .seg { display: inline-flex; background: var(--fill); border-radius: 99px; padding: 2px; color: var(--dim); } .seg > * { padding: 2px 8px; border-radius: 99px; }
+  .field { background: var(--fill); border-radius: 99px; padding: 4px 9px; color: var(--dim); width: 170px; } .phone .field { width: auto; flex: 1; padding: 6px 10px; }
+  .btn { justify-self: start; padding: 4px 9px; border-radius: 99px; background: var(--fill); white-space: nowrap; } .btn.main { flex: none; background: var(--fg); color: var(--card); font-weight: 600; }
+  .chip { border: 1px solid var(--line); border-radius: 99px; padding: 0 5px; color: var(--dim); }
+  .group { color: var(--dim); font-weight: 600; padding: 7px 0 3px; }
+  .row { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto 32px; gap: 8px; align-items: center; height: 21px; border-bottom: 1px solid var(--fill); }
+  .row > :last-child { text-align: right; } .row, .two span { color: var(--dim); font-variant-numeric: tabular-nums; } .row p, .two p { color: var(--fg); } .row > *, .two p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .strong { font-weight: 700; }
+  .two { height: 38px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--fill); } .two span { display: flex; justify-content: space-between; font-size: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; } .phone .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .pic { aspect-ratio: 2/3; background: var(--on); border-radius: 6px; }
+  .pane { width: 250px; flex: none; border-left: 1px solid var(--line); padding: 12px; display: grid; gap: 8px; align-content: start; } .title { font-size: 14px; font-weight: 650; line-height: 1.25; }
+  .line { height: 5px; border-radius: 3px; background: var(--on); } .line.short { width: 60%; }
+  .head { display: flex; align-items: center; height: 30px; padding: 0 12px; flex: none; font-weight: 650; font-size: 13px; } .status { height: 22px; flex: none; }
+  .bar { position: absolute; inset: auto 34px 12px; height: 34px; border-radius: 99px; background: var(--on); display: flex; align-items: center; justify-content: space-around; padding: 0 8px; } .bar .on { background: var(--fg); color: var(--card); padding: 4px 10px; border-radius: 99px; }
+  .sheet { position: absolute; inset: 16% 0 0; background: var(--card); outline: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 14px; display: grid; gap: 9px; align-content: start; } .sheet::before { content: ""; width: 30px; height: 3px; border-radius: 3px; background: var(--on); margin: -6px auto 2px; }
+  .n { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--note); color: var(--card); font: 700 9px/1 system-ui; flex: none; }
+  ol { list-style: none; padding: 0; margin-top: 14px; columns: 2; column-gap: 32px; max-width: 1100px; } li { break-inside: avoid; padding: 3px 0; color: var(--dim); display: flex; gap: 8px; }
+  @media (max-width: 700px) { body { padding: 20px 12px; } ol { columns: 1; } .frames { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 1px 12px; } }
+</style>
+
+<section>
+  <h2>A. Reading</h2>
+  <p>Job: pick what to read next. First screen: at least 20 pieces on the laptop, 10 on the phone.</p>
+  <div class="frames">
+    <div class="laptop">
+      <nav class="rail"><b>Shelf</b><span class="on">Reading</span><span>Finished</span><span>Authors</span><span class="end">Settings</span></nav>
+      <div class="main">
+        <div class="tools"><span class="seg"><span class="on">All 41</span><span>Short</span><span>Started</span></span> <i class="n">1</i><span class="gap"></span><span class="btn">Newest</span><span class="field">Search or paste a link</span> <i class="n">2</i></div>
+        <div data-rows="wide"></div>
+      </div>
+      <aside class="pane"><i class="n">4</i><p class="title">The Night Shift at the Last Paper Mill in Maine</p><span>The Atlantic, 14 min, 6 left</span><span><span class="btn main">Continue</span> <span class="btn">Finish</span></span><div class="line"></div><div class="line"></div><div class="line short"></div></aside>
+    </div>
+    <div class="phone">
+      <div class="status"></div>
+      <div class="main">
+        <div class="tools"><span class="field">Search or paste a link</span></div>
+        <div data-rows="two"></div>
+      </div>
+      <div class="bar"><span class="on">Reading</span><span>Finished</span><span>Authors</span></div>
+    </div>
+    <div class="phone">
+      <div class="status"></div>
+      <div class="sheet"><p class="title">The Night Shift at the Last Paper Mill in Maine</p><span>The Atlantic, 14 min, 6 left</span><div class="line"></div><div class="line"></div><div class="line short"></div><span class="btn main">Continue</span><i class="n">5</i></div>
+    </div>
+  </div>
+  <ol>
+    <li><i class="n">1</i>The tabs are the heading: no page title, since the rail names the page.</li>
+    <li><i class="n">2</i>One field finds and adds. A pasted link becomes a new row at the top.</li>
+    <li><i class="n">3</i>Bold is started. Grouped by when it was saved. A finished piece leaves with an Undo.</li>
+    <li><i class="n">4</i>Opens beside the list, which stays where it was. J and K move, Enter reads.</li>
+    <li><i class="n">5</i>On the phone: up from the bottom, pulled down to close. Swipe a row to finish it.</li>
+  </ol>
+</section>
+
+<script>
+  // [group, source, title, minutes, started]
+  const ITEMS = [
+    ["This week", "The Atlantic", "The Night Shift at the Last Paper Mill in Maine", "6 left", true],
+    ["This week", "Quanta", "A New Proof Settles How Many Colours a Map on a Doughnut Really Needs", "9 min"],
+    ["This week", "LRB", "At the Barber’s", "4 min"],
+    ["This week", "Hakai", "The Island That Counts Its Birds by Ear", "17 min"],
+    ["This week", "Kathimerini", "Το τελευταίο καφενείο της πλατείας", "7 min"],
+    ["Older", "Aeon", "What Octopuses Dream About, and Why the Answer Matters Less Than the Question Does", "22 min"],
+    ["Older", "NYT", "How to Fall Asleep on a Train", "3 min"],
+    ["Older", "Works in Progress", "Why We Stopped Building Beautiful Bridges, and the Two Towns That Didn’t", "31 left", true],
+    ["Older", "Noema", "The Long Life of a Lighthouse", "12 min"],
+    ["Older", "The Verge", "Every Keyboard I Have Regretted", "8 min"],
+    ["Older", "Nautilus", "Moss Has a Clock", "6 min"],
+    ["Older", "Longreads", "My Grandfather’s Atlas Had a Country Missing", "19 min"],
+    ["Older", "Wired", "The People Who Still Fix Fax Machines", "11 min"],
+    ["Older", "Granta", "Salt", "5 min"],
+    ["Older", "BBC", "The Village That Moved Uphill, One House at a Time", "10 min"],
+    ["Older", "Eurozine", "Borders Drawn in Pencil", "16 min"],
+    ["Older", "The Point", "Against Finishing Books", "9 min"],
+    ["Older", "Smithsonian", "A Shipwreck Full of Someone Else’s Letters", "13 min"],
+    ["Older", "Guardian", "Ten Thousand Steps, Reconsidered", "4 min"],
+    ["Older", "Orion", "What the Beavers Did Next", "14 min"],
+  ];
+  const wide = ([, from, title, time, on]) => `<div class="row"><span>${from}</span><p class="${on ? "strong" : ""}">${title}</p><span></span><span>${time}</span></div>`;
+  const two = ([, from, title, time, on]) => `<div class="two"><p class="${on ? "strong" : ""}">${title}</p><span>${from}<b>${time}</b></span></div>`;
+  for (const box of document.querySelectorAll("[data-rows]")) {
+    const grouped = box.dataset.rows === "wide";
+    box.innerHTML = ITEMS.map((x, i) => (grouped && x[0] !== ITEMS[i - 1]?.[0] ? `<div class="group">${x[0]}${i ? ' <i class="n">3</i>' : ""}</div>` : "") + (grouped ? wide : two)(x)).join("");
+  }
+</script>
+</html>
